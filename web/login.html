@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>登录 · VPN 订阅</title>
+  <title>登录 · hello world</title>
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
   <div class="login-wrap">
     <div class="login-card">
-      <h1>VPN 订阅</h1>
+      <h1>hello world</h1>
       <p class="sub">请输入访问密码</p>
       <form id="loginForm">
-        <input id="password" type="password" placeholder="密码" autocomplete="current-password" autofocus />
+        <input id="password" type="password" placeholder="密码" autocomplete="off" autofocus />
         <div style="height:14px"></div>
         <button class="btn block" type="submit" id="loginBtn">登 录</button>
         <div class="error" id="err"></div>
@@ -21,6 +21,13 @@
   </div>
   <script src="/static/common.js"></script>
   <script>
+    // 每次打开都清空密码框，避免浏览器自动回填已保存的密码
+    const pwEl = document.getElementById("password");
+    const clearPw = () => { pwEl.value = ""; };
+    clearPw();
+    window.addEventListener("pageshow", clearPw);
+    setTimeout(clearPw, 150);
+
     const form = document.getElementById("loginForm");
     const err = document.getElementById("err");
     const btn = document.getElementById("loginBtn");

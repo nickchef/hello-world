@@ -1,4 +1,4 @@
-# VPN 订阅管理 · hello-world
+# hello world
 
 一个**轻量**的自托管 VPN 订阅面板：管理员一键把 `vless://` 等节点链接汇成订阅，用户登录后按设备一键导入到客户端。单容器、Docker 一键部署，自带 Cloudflare 代理后可用的 fail2ban。
 
@@ -33,7 +33,7 @@ docker compose up -d --build
 |---|---|---|
 | `ADMIN_PASSWORD` | — | **必填**，管理员密码 |
 | `USER_PASSWORD` | — | **必填**，普通用户密码 |
-| `SUB_TITLE` | `My VPN` | 客户端里显示的订阅名 |
+| `SUB_TITLE` | `hello world` | 客户端里显示的订阅名 |
 | `FAIL2BAN_ENABLED` | `true` | 是否启用 fail2ban |
 | `FAIL2BAN_MAX_RETRY` | `5` | 连续输错几次后永久封禁 |
 | `REAL_IP_HEADER` | `CF-Connecting-IP` | 取真实 IP 的请求头；非 CF 可设 `X-Forwarded-For` |

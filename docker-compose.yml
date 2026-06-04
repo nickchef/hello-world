@@ -1,4 +1,4 @@
-# VPN 订阅管理 —— Docker 一键部署
+# hello world —— VPN 订阅管理，Docker 一键部署
 # 用法：
 #   1. 修改下面的 ADMIN_PASSWORD / USER_PASSWORD 两个密码（务必修改！）
 #   2. docker compose up -d --build
@@ -19,7 +19,7 @@ services:
       USER_PASSWORD: "CHANGE_ME_user_password"
 
       # ============ 订阅展示 ============
-      SUB_TITLE: "My VPN"                  # 客户端里显示的订阅名
+      SUB_TITLE: "hello world"             # 客户端里显示的订阅名
 
       # ============ fail2ban（默认启用，CF 代理后生效）============
       FAIL2BAN_ENABLED: "true"             # 默认开启

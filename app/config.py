@@ -29,7 +29,7 @@ COOKIE_SECURE = _bool(os.environ.get("COOKIE_SECURE"), False)
 DB_PATH = os.environ.get("DB_PATH", "/data/app.db").strip() or "/data/app.db"
 
 # ---- 订阅 ----
-SUB_TITLE = os.environ.get("SUB_TITLE", "My VPN").strip() or "My VPN"
+SUB_TITLE = os.environ.get("SUB_TITLE", "hello world").strip() or "hello world"
 PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "").strip().rstrip("/")
 
 # ---- fail2ban（默认启用，CF 代理后按真实 IP 计数）----

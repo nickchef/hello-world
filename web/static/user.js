@@ -1,5 +1,5 @@
 let SUB_URL = "";
-let TITLE = "My VPN";
+let TITLE = "hello world";
 
 // ---------------- 客户端清单（四端齐备）----------------
 // scheme 非空 => 支持一键唤起导入；为 null => 只能复制链接手动添加
@@ -153,7 +153,7 @@ function copySub() { copyText(document.getElementById("subUrl").value); }
   try {
     const data = await api("GET", "/api/sub-url");
     SUB_URL = data.url;
-    TITLE = data.title || "My VPN";
+    TITLE = data.title || "hello world";
     document.getElementById("subUrl").value = SUB_URL;
     const p = detectPlatform();
     renderTabs(p);
