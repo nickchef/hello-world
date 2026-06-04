@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 · VPN 订阅</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <h1>VPN 订阅</h1>
+      <p class="sub">请输入访问密码</p>
+      <form id="loginForm">
+        <input id="password" type="password" placeholder="密码" autocomplete="current-password" autofocus />
+        <div style="height:14px"></div>
+        <button class="btn block" type="submit" id="loginBtn">登 录</button>
+        <div class="error" id="err"></div>
+      </form>
+    </div>
+  </div>
+  <script src="/static/common.js"></script>
+  <script>
+    const form = document.getElementById("loginForm");
+    const err = document.getElementById("err");
+    const btn = document.getElementById("loginBtn");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      err.textContent = "";
+      const password = document.getElementById("password").value;
+      if (!password) { err.textContent = "请输入密码"; return; }
+      btn.disabled = true;
+      btn.textContent = "登录中...";
+      try {
+        const data = await api("POST", "/api/login", { password });
+        location.href = data.role === "admin" ? "/admin" : "/user";
+      } catch (ex) {
+        err.textContent = ex.message;
+        btn.disabled = false;
+        btn.textContent = "登 录";
+      }
+    });
+  </script>
+</body>
+</html>

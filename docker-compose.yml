@@ -1,0 +1,36 @@
+# VPN 订阅管理 —— Docker 一键部署
+# 用法：
+#   1. 修改下面的 ADMIN_PASSWORD / USER_PASSWORD 两个密码（务必修改！）
+#   2. docker compose up -d --build
+#   3. 浏览器打开 http://服务器IP:8080
+services:
+  app:
+    build: .
+    # 也可改为使用已发布镜像： image: ghcr.io/nickchef/hello-world:latest
+    container_name: vpn-sub
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      # ============ 必改：全局登录密码 ============
+      # 管理员密码：可管理节点、订阅令牌、封禁列表
+      ADMIN_PASSWORD: "CHANGE_ME_admin_password"
+      # 普通用户密码：只能看订阅与客户端下载/导入指引
+      USER_PASSWORD: "CHANGE_ME_user_password"
+
+      # ============ 订阅展示 ============
+      SUB_TITLE: "My VPN"                  # 客户端里显示的订阅名
+
+      # ============ fail2ban（默认启用，CF 代理后生效）============
+      FAIL2BAN_ENABLED: "true"             # 默认开启
+      FAIL2BAN_MAX_RETRY: "5"              # 连续输错 5 次 -> 永久封禁来源 IP
+      REAL_IP_HEADER: "CF-Connecting-IP"   # Cloudflare 真实 IP 头；非 CF 可设为 X-Forwarded-For
+
+      # ============ 可选 ============
+      # SECRET_KEY: ""                     # 会话签名密钥，留空自动生成并持久化
+      # SESSION_TTL_HOURS: "168"           # 登录有效期（小时），默认 7 天
+      # COOKIE_SECURE: "false"             # 仅 HTTPS 时设为 true
+      # PUBLIC_BASE_URL: "https://sub.example.com"  # 强制订阅链接使用的对外域名
+    volumes:
+      # 节点、封禁、令牌都存在这里，删容器不丢数据
+      - ./data:/data

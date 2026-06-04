@@ -1,0 +1,17 @@
+# 运行时数据（SQLite 数据库、节点、封禁列表等）—— 绝不入库
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# 编辑器 / 系统
+.DS_Store
+.idea/
+.vscode/
